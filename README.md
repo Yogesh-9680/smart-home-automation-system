@@ -15,11 +15,11 @@ Users can log in to the dashboard and control household devices such as lights, 
 - **Door Lock Control:** Lock and unlock the main door.
 - **Temperature Monitoring:** View simulated room temperature.
 - **Motion Detection:** Monitor simulated motion sensor status.
-- **Automatic Temperature Control:** Automatically turns the AC ON when temperature exceeds 30°C.
+- **Automatic Temperature Control:** Automatically turns the AC ON when the temperature exceeds 30°C.
 - **Automation Toggle:** Enable or disable automatic AC control.
 - **Energy Estimation:** View estimated energy consumption of devices.
 - **Activity Logs:** View the latest 20 system activities.
-- **Interactive Dashboard:** Simple web interface for monitoring and controlling devices.
+- **Interactive Dashboard:** User-friendly interface for monitoring and controlling devices.
 
 ## 🖥️ Screenshots
 
@@ -75,10 +75,16 @@ cd smart-home-automation-system
 python -m venv venv
 ```
 
-Activate the environment on Windows:
+Activate the virtual environment on Windows:
 
 ```bash
 venv\Scripts\activate
+```
+
+On macOS or Linux:
+
+```bash
+source venv/bin/activate
 ```
 
 ### Step 3: Install Dependencies
@@ -87,19 +93,9 @@ venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-### Step 4: Prepare the Flask Template Folder
+### Step 4: Verify Project Structure
 
-Flask normally looks for HTML templates inside a folder named `templates`.
-
-Create the folder:
-
-```bash
-mkdir templates
-```
-
-Move `index.html` into the `templates` folder.
-
-The relevant project structure should look like this:
+The repository already contains the `templates` folder with `index.html` inside it. No additional folder creation or file movement is required.
 
 ```text
 smart-home-automation-system/
@@ -107,6 +103,7 @@ smart-home-automation-system/
 ├── app.py
 ├── requirements.txt
 ├── README.md
+│
 ├── templates/
 │   └── index.html
 │
@@ -128,7 +125,7 @@ python app.py
 
 ### Step 6: Open in Browser
 
-Open the following address:
+Open the following address in your web browser:
 
 ```text
 http://127.0.0.1:5000
@@ -141,15 +138,15 @@ http://127.0.0.1:5000
 | Username | admin |
 | Password | 1234 |
 
-**Note:** These are demonstration credentials.
+**Note:** These are demonstration credentials for learning purposes.
 
 ## 🔄 How the System Works
 
 1. Open the application in a web browser.
 2. Enter the demo login credentials.
-3. Access the smart home dashboard.
-4. Monitor temperature and motion sensor readings.
-5. Control the light, fan, AC, and door lock.
+3. Access the Smart Home Dashboard.
+4. Monitor simulated temperature and motion sensor readings.
+5. Control lights, fans, AC, and the main door lock.
 6. Enable or disable automatic temperature control.
 7. View estimated energy consumption and recent activity logs.
 
@@ -163,23 +160,16 @@ The system provides simulated temperature-based AC automation.
 
 ## ⚡ Energy Usage Estimation
 
-The application displays predefined estimated energy values for devices.
+The application displays estimated energy consumption for the connected simulated devices.
 
-| Device | Estimated Energy Value |
-|---|---:|
-| Light | 0.06 kWh |
-| Fan | 0.08 kWh |
-| Air Conditioner | 1.20 kWh |
-| Main Door Lock | 0.00 kWh |
-
-These values are for demonstration purposes and are not actual electricity meter readings.
+These values are intended for demonstration purposes and do not represent actual electricity meter readings.
 
 ## 📁 Project Files
 
-| File | Description |
+| File / Folder | Description |
 |---|---|
 | `app.py` | Flask backend and application logic |
-| `index.html` | Frontend login and dashboard interface |
+| `templates/index.html` | Frontend login and dashboard interface |
 | `requirements.txt` | Python dependencies |
 | `Login.png` | Login page screenshot |
 | `Dashboard.png` | Dashboard screenshot |
@@ -195,7 +185,7 @@ These values are for demonstration purposes and are not actual electricity meter
 - It does not directly control physical home appliances.
 - Temperature and motion readings are simulated.
 - Energy consumption values are estimated.
-- Demo credentials and the Flask secret key must be secured before deployment.
+- Demo login credentials and the Flask secret key should be secured before deployment.
 - Application state and activity logs may reset when the server restarts.
 
 ## 🔮 Future Enhancements
